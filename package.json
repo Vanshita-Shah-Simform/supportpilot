@@ -21,6 +21,9 @@
   "packageManager": "pnpm@12.31.0",
   "license": "UNLICENSED",
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@commitlint/types": "^21.3.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
     "oxlint": "^1.100.0",
