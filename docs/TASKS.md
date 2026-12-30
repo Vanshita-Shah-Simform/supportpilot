@@ -24,7 +24,7 @@
 - [x] 3.5 Global exception filter (error shape)
 - [x] 3.6 Swagger
 - [x] 3.7 Request-ID middleware
-- [ ] 3.8 pino logger
+- [x] 3.8 pino logger
 ### P4 Database & Prisma
 - [ ] 4.1 Prisma + local Postgres
 - [ ] 4.2 PrismaModule/Service

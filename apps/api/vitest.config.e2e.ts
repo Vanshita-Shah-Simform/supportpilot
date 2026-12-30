@@ -8,6 +8,7 @@ export default defineConfig({
     include: ['**/*.e2e-spec.ts'],
     env: {
       NODE_ENV: 'test',
+      LOG_LEVEL: 'silent',
       DATABASE_URL: 'postgresql://test:test@localhost:5434/test',
       REDIS_URL: 'redis://localhost:6380',
     },
