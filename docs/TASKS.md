@@ -7,7 +7,7 @@
 - [x] 1.3 Shared tsconfig
 - [x] 1.4 oxlint (all packages) + Prettier
 - [x] 1.5 Husky + lint-staged
-- [ ] 1.6 commitlint
+- [x] 1.6 commitlint
 - [ ] 1.7 .editorconfig, .gitignore, .nvmrc
 - [ ] 1.8 PR template + branch doc
 ### P2 Local env
