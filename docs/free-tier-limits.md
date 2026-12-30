@@ -16,3 +16,4 @@
 | Terraform state (Azure Storage) | not free | via Azure | Yes (pennies) | UNVERIFIED |
 | Neon Postgres major version | Local dev uses pg17 (pgvector/pgvector:pg17); Neon default assumed 17 | No | — | UNVERIFIED — check neon.com/docs before first deploy (P21) |
 | Docker Hub pulls | anonymous pull rate limit applies (one image is fine) | No | — | UNVERIFIED — docs.docker.com/docker-hub/usage |
+| Upstash Redis server version | Local dev uses redis:8-alpine; Upstash version/BullMQ compatibility not checked | No | — | UNVERIFIED — check upstash.com/docs before first deploy (P21) |
