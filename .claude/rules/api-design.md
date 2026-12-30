@@ -1,6 +1,6 @@
 # API design
 
-- REST, JSON, prefix `/api/v1`. Plural kebab-case nouns: `/knowledge-sources/:id/documents`.
+- REST, JSON, prefix `/api/v1`. Platform probes `/health` (liveness) and `/ready` (readiness) live at the root. Plural kebab-case nouns: `/knowledge-sources/:id/documents`.
 - Verbs: GET read · POST create/action · PATCH partial update · DELETE remove. No verbs in paths except actions (`/incidents/:id/resolve`).
 - Status: 200 ok · 201 created · 202 async accepted · 204 no body · 400 validation · 401 · 403 · 404 · 409 conflict · 422 domain rule · 429 limit.
 - Error shape (always): `{ "error": { "code": "DOC_TOO_LARGE", "message": "...", "details": [], "requestId": "..." } }`.

@@ -21,7 +21,14 @@ describe('App bootstrap (e2e)', () => {
     await app.close();
   });
 
-  // Real prefix coverage arrives with /health (task 3.3).
-  it('boots and returns 404 for an unknown route', () =>
+  it('GET /health returns 200 with status ok', async () => {
+    const res = await request(app.getHttpServer()).get('/health').expect(200);
+    expect(res.body.status).toBe('ok');
+  });
+
+  it('keeps probes outside the /api/v1 prefix', () =>
+    request(app.getHttpServer()).get('/api/v1/health').expect(404));
+
+  it('returns 404 for an unknown route under /api/v1', () =>
     request(app.getHttpServer()).get('/api/v1/nope').expect(404));
 });
