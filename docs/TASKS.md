@@ -15,7 +15,7 @@
 - [x] 2.2 compose: Redis
 - [x] 2.3 .env.example
 - [x] 2.4 dev:up / dev:down scripts
-- [ ] 2.5 Verify connections
+- [x] 2.5 Verify connections
 ### P3 API skeleton
 - [ ] 3.1 Scaffold NestJS
 - [ ] 3.2 ConfigModule + env validation

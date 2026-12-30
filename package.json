@@ -17,7 +17,8 @@
     "format:check": "prettier --check .",
     "dev:up": "docker compose up -d --wait",
     "dev:down": "docker compose down",
-    "dev:reset": "docker compose down -v"
+    "dev:reset": "docker compose down -v",
+    "dev:check": "docker compose exec -T postgres psql -U supportpilot -d supportpilot -tAc \"CREATE EXTENSION IF NOT EXISTS vector; SELECT 1\" && docker compose exec -T redis redis-cli ping"
   },
   "type": "module",
   "packageManager": "pnpm@12.31.0",
