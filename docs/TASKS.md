@@ -22,7 +22,7 @@
 - [x] 3.3 /health
 - [x] 3.4 Global validation pipe
 - [x] 3.5 Global exception filter (error shape)
-- [ ] 3.6 Swagger
+- [x] 3.6 Swagger
 - [ ] 3.7 Request-ID middleware
 - [ ] 3.8 pino logger
 ### P4 Database & Prisma
