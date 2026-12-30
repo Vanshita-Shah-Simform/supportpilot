@@ -17,7 +17,7 @@
 - [x] 2.4 dev:up / dev:down scripts
 - [x] 2.5 Verify connections
 ### P3 API skeleton
-- [ ] 3.1 Scaffold NestJS
+- [x] 3.1 Scaffold NestJS
 - [ ] 3.2 ConfigModule + env validation
 - [ ] 3.3 /health
 - [ ] 3.4 Global validation pipe
