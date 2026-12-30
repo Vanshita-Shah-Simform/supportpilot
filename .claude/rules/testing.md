@@ -1,6 +1,6 @@
 # Testing
 
-- API: Jest. Web/widget: Vitest + Testing Library. E2E: Playwright (later).
+- Vitest everywhere (api: Nest default; web/widget: + Testing Library). No Jest. E2E: Playwright (later).
 - Unit-test services and pure functions. Integration-test endpoints with real Postgres+Redis (CI service containers).
 - LLM: always the mock provider. Real LLM calls only in manual scripts.
 - New tenant table ⇒ cross-tenant isolation test (mandatory).

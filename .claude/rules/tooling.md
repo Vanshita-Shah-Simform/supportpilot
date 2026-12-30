@@ -7,6 +7,7 @@
 - Never hand-create `package.json` deps, lockfiles, tsconfig/eslint/vite/nest configs, or boilerplate that a generator produces.
   Add deps with the package manager so the lockfile stays correct.
 - Hand-written files are for our own code and config the generators do not provide (compose, CI, Terraform, docs).
+- Workspace file: `pnpm config set --location=project packages '["apps/*","packages/*"]' --json` (writes pnpm-workspace.yaml).
 - No official generator exists? Say so and ask before hand-writing.
 
 ## Latest versions

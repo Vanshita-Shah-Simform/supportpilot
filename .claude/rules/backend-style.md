@@ -6,7 +6,7 @@ paths:
 
 ## Layering (strict, one direction)
 Controller → Service (business logic) → Repository/Prisma → DB. Never skip or reverse layers.
-- Controllers: routing, DTOs, guards, Swagger only. No logic, no Prisma.
+- Controllers: routing, schemas, guards, Swagger only. No logic, no Prisma.
 - Services: business rules, orchestration, transactions. No HTTP types (`Request`, `Response`).
 - Repositories (`*.repository.ts`): all raw SQL (pgvector) and complex queries. Services never write SQL.
 - Pure logic (scoring, chunking, mapping) → plain functions/classes, no Nest deps, unit-testable.
@@ -29,7 +29,7 @@ Controller → Service (business logic) → Repository/Prisma → DB. Never skip
 
 ## Errors & validation
 - Typed domain exceptions (`DocumentTooLargeError`) → global filter → API error shape with stable `code`.
-- DTO validation with `whitelist` + `forbidNonWhitelisted` + `transform`. Never trust input in services either for invariants.
+- Zod schemas validate every body/query/param; use `.strict()` to reject unknown keys. Never trust input in services either for invariants.
 - Never swallow errors; log with context once at the boundary, rethrow or map. No `catch {}`.
 
 ## Async & resilience
@@ -48,3 +48,7 @@ Controller → Service (business logic) → Repository/Prisma → DB. Never skip
 - Naming: `kebab-case.file.ts`, `PascalCase` classes, verbs for methods, no abbreviations.
 - Comments explain *why*. No dead code, no TODO without a task id. No new dependency without justification.
 - Public API changes follow `api-design.md`; every change ships with tests (`testing.md`).
+
+## Nest-provided guidance (`apps/api/AGENTS.md`, `.agents/skills`)
+Use it for current Nest 12 APIs (ESM `.js` imports, first-party packages). Our rules win on conflict:
+Prisma only (no TypeORM/Drizzle) · Zod validation · NestJS Observe stays OFF (unverified free tier) · Vitest.
