@@ -13,7 +13,7 @@
 ### P2 Local env
 - [x] 2.1 compose: Postgres (pgvector)
 - [x] 2.2 compose: Redis
-- [ ] 2.3 .env.example
+- [x] 2.3 .env.example
 - [ ] 2.4 dev:up / dev:down scripts
 - [ ] 2.5 Verify connections
 ### P3 API skeleton
