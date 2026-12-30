@@ -4,7 +4,7 @@
 ### P1 Repo & tooling
 - [x] 1.1 GitHub repo (public) + README stub
 - [x] 1.2 pnpm workspace (api, web, widget, shared)
-- [ ] 1.3 Shared tsconfig
+- [x] 1.3 Shared tsconfig
 - [ ] 1.4 Lint (oxlint api, ESLint web/widget) + Prettier
 - [ ] 1.5 Husky + lint-staged
 - [ ] 1.6 commitlint
