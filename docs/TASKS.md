@@ -9,7 +9,7 @@
 - [x] 1.5 Husky + lint-staged
 - [x] 1.6 commitlint
 - [x] 1.7 .editorconfig, .gitignore, .nvmrc
-- [ ] 1.8 PR template + branch doc
+- [x] 1.8 PR template + branch doc
 ### P2 Local env
 - [ ] 2.1 compose: Postgres (pgvector)
 - [ ] 2.2 compose: Redis
