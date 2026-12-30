@@ -9,10 +9,10 @@ apps/
     infra/         # prisma, redis, queue, llm, storage, telemetry modules
     modules/<name>/  # auth tenants kb chat tickets incidents ops usage
       <name>.module.ts  <name>.controller.ts  <name>.service.ts
-      dto/  entities-or-types/  <name>.repository.ts (only if raw SQL)  *.spec.ts
+      schemas/ (api-only; shared ones live in packages/shared)  types/  <name>.repository.ts (only if raw SQL)  *.spec.ts
   web/src/   app/ (routes, providers)  features/<name>/{components,hooks,api,types}  shared/{ui,lib,hooks}
   widget/src/  # tiny standalone bundle, minimal deps
-packages/shared/   # types + zod/DTO contracts shared by api/web/widget
+packages/shared/   # Zod schemas + inferred types shared by api/web/widget
 prisma/            # schema.prisma, migrations/, seed.ts
 infra/terraform/   # modules/, envs/{dev,staging,prod}
 .github/workflows/ # ci.yml, deploy.yml, infra.yml

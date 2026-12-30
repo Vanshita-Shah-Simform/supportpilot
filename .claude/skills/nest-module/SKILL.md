@@ -11,7 +11,7 @@ State: the module's responsibility, which modules it calls (via exported service
 
 ## Scaffold `apps/api/src/modules/<name>/`
 1. `<name>.module.ts` — export only the service. `constants.ts` — keys, limits, enums.
-2. `dto/` — separate request and response classes: class-validator + `@ApiProperty`; response DTOs map from entities (never leak Prisma models).
+2. Zod request/response schemas (shared ones in `packages/shared`, api-only in `schemas/`), used with `@Body({ schema })`; response DTOs map from entities (never leak Prisma models).
 3. `<name>.controller.ts` — `/api/v1/<plural-kebab>`, `JwtAuthGuard` + `RolesGuard` + `@Roles`, `@ApiTags/@ApiResponse` incl. error codes. No logic.
 4. `<name>.service.ts` — business rules, `TenantContext`, transactions for multi-step writes. No SQL.
 5. `<name>.repository.ts` — only if raw SQL or complex queries. Always tenant-filtered.
@@ -31,4 +31,4 @@ State: the module's responsibility, which modules it calls (via exported service
 Service unit tests (rules, errors); controller/e2e tests: 401, 403, 400, 404, happy path, cross-tenant 404/403. Mock LLM provider. Run lint + typecheck + tests.
 
 ## Done check
-Layers respected? Only service exported? DTOs in/out? Errors typed? Files <200 lines? Tenant-safe? Tests green?
+Layers respected? Only service exported? Schemas in/out? Errors typed? Files <200 lines? Tenant-safe? Tests green?
