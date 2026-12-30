@@ -8,3 +8,10 @@ node_modules/
 dist/
 coverage/
 *.tsbuildinfo
+.DS_Store
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.pnpm-store/
+.terraform/

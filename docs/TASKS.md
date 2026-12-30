@@ -8,7 +8,7 @@
 - [x] 1.4 oxlint (all packages) + Prettier
 - [x] 1.5 Husky + lint-staged
 - [x] 1.6 commitlint
-- [ ] 1.7 .editorconfig, .gitignore, .nvmrc
+- [x] 1.7 .editorconfig, .gitignore, .nvmrc
 - [ ] 1.8 PR template + branch doc
 ### P2 Local env
 - [ ] 2.1 compose: Postgres (pgvector)
