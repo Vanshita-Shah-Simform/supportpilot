@@ -5,7 +5,7 @@
 - [x] 1.1 GitHub repo (public) + README stub
 - [x] 1.2 pnpm workspace (api, web, widget, shared)
 - [x] 1.3 Shared tsconfig
-- [ ] 1.4 Lint (oxlint api, ESLint web/widget) + Prettier
+- [x] 1.4 oxlint (all packages) + Prettier
 - [ ] 1.5 Husky + lint-staged
 - [ ] 1.6 commitlint
 - [ ] 1.7 .editorconfig, .gitignore, .nvmrc
@@ -53,7 +53,7 @@
 - [ ] 6.8 Cross-tenant isolation test
 ### P7 CI quality gates
 - [ ] 7.1 Workflow skeleton + pnpm cache + concurrency cancel
-- [ ] 7.2 Lint job
+- [ ] 7.2 Lint job (incl. api type-aware: pnpm --filter api lint-types)
 - [ ] 7.3 Typecheck job
 - [ ] 7.4 Unit tests
 - [ ] 7.5 Integration tests (PG+Redis services)
