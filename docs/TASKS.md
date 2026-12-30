@@ -11,7 +11,7 @@
 - [x] 1.7 .editorconfig, .gitignore, .nvmrc
 - [x] 1.8 PR template + branch doc
 ### P2 Local env
-- [ ] 2.1 compose: Postgres (pgvector)
+- [x] 2.1 compose: Postgres (pgvector)
 - [ ] 2.2 compose: Redis
 - [ ] 2.3 .env.example
 - [ ] 2.4 dev:up / dev:down scripts
