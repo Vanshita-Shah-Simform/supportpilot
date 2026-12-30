@@ -14,12 +14,25 @@
     "typecheck": "pnpm -r typecheck",
     "lint": "pnpm -r lint",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "prepare": "husky"
   },
   "type": "module",
   "packageManager": "pnpm@12.31.0",
   "license": "UNLICENSED",
   "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "oxlint": "^1.100.0",
     "prettier": "^3.10.3"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "oxlint",
+      "prettier --write"
+    ],
+    "*.{json,yml,css,html}": [
+      "prettier --write"
+    ]
   }
 }

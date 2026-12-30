@@ -6,7 +6,7 @@
 - [x] 1.2 pnpm workspace (api, web, widget, shared)
 - [x] 1.3 Shared tsconfig
 - [x] 1.4 oxlint (all packages) + Prettier
-- [ ] 1.5 Husky + lint-staged
+- [x] 1.5 Husky + lint-staged
 - [ ] 1.6 commitlint
 - [ ] 1.7 .editorconfig, .gitignore, .nvmrc
 - [ ] 1.8 PR template + branch doc
