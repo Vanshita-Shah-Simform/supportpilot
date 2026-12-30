@@ -6,5 +6,10 @@ export default defineConfig({
     globals: true,
     root: './',
     include: ['**/*.e2e-spec.ts'],
+    env: {
+      NODE_ENV: 'test',
+      DATABASE_URL: 'postgresql://test:test@localhost:5434/test',
+      REDIS_URL: 'redis://localhost:6380',
+    },
   },
 });

@@ -18,7 +18,7 @@
 - [x] 2.5 Verify connections
 ### P3 API skeleton
 - [x] 3.1 Scaffold NestJS
-- [ ] 3.2 ConfigModule + env validation
+- [x] 3.2 ConfigModule + env validation
 - [ ] 3.3 /health
 - [ ] 3.4 Global validation pipe
 - [ ] 3.5 Global exception filter (error shape)
