@@ -3,7 +3,7 @@
 ## PHASE 1 — Foundation
 ### P1 Repo & tooling
 - [x] 1.1 GitHub repo (public) + README stub
-- [ ] 1.2 pnpm workspace (api, web, widget, shared)
+- [x] 1.2 pnpm workspace (api, web, widget, shared)
 - [ ] 1.3 Shared tsconfig
 - [ ] 1.4 ESLint + Prettier
 - [ ] 1.5 Husky + lint-staged
