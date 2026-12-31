@@ -34,4 +34,10 @@ export const AuthErrors = {
       'Refresh token is invalid or expired',
       HttpStatus.UNAUTHORIZED,
     ),
+  unauthenticated: () =>
+    new AppException(
+      'UNAUTHORIZED',
+      'Missing or invalid access token',
+      HttpStatus.UNAUTHORIZED,
+    ),
 };

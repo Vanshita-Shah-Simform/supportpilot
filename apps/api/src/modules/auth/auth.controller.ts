@@ -9,9 +9,11 @@ import {
   type RegisterInput,
   type TokenPair,
 } from '@supportpilot/shared';
+import { Public } from './public.decorator.js';
 import { AuthService, type RegisterResult } from './auth.service.js';
 
 @ApiTags('auth')
+@Public() // credentials are the body here, not a Bearer token
 @Controller('auth')
 export class AuthController {
   constructor(private readonly auth: AuthService) {}
