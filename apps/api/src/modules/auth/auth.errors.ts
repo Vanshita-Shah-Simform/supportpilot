@@ -28,4 +28,10 @@ export const AuthErrors = {
       HttpStatus.UNPROCESSABLE_ENTITY,
       tenantSlugs,
     ),
+  invalidRefreshToken: () =>
+    new AppException(
+      'INVALID_REFRESH_TOKEN',
+      'Refresh token is invalid or expired',
+      HttpStatus.UNAUTHORIZED,
+    ),
 };

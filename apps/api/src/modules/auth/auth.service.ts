@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import type {
   LoginInput,
+  RefreshInput,
   RegisterInput,
   TokenPair,
 } from '@supportpilot/shared';
@@ -82,6 +83,24 @@ export class AuthService {
       tenantId: membership.tenantId,
       role: membership.role,
     });
+  }
+
+  /** Spend the old refresh token, re-read the membership (role may have changed), mint a new pair. */
+  async refresh(input: RefreshInput): Promise<TokenPair> {
+    const spent = await this.refreshTokens.rotate(input.refreshToken);
+    const membership = await this.prisma.membership.findUnique({
+      where: {
+        tenantId_userId: { tenantId: spent.tenantId, userId: spent.userId },
+      },
+    });
+    if (!membership) {
+      await this.refreshTokens.revokeFamily(spent.familyId);
+      throw AuthErrors.invalidRefreshToken();
+    }
+    return this.issueTokens(
+      { userId: spent.userId, tenantId: spent.tenantId, role: membership.role },
+      spent.familyId,
+    );
   }
 
   private pickMembership<

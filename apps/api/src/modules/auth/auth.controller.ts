@@ -2,8 +2,10 @@ import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
 import { ApiResponse, ApiTags } from '@nestjs/swagger';
 import {
   loginSchema,
+  refreshSchema,
   registerSchema,
   type LoginInput,
+  type RefreshInput,
   type RegisterInput,
   type TokenPair,
 } from '@supportpilot/shared';
@@ -38,5 +40,21 @@ export class AuthController {
   })
   login(@Body({ schema: loginSchema }) body: LoginInput): Promise<TokenPair> {
     return this.auth.login(body);
+  }
+
+  @Post('refresh')
+  @HttpCode(HttpStatus.OK)
+  @ApiResponse({
+    status: 200,
+    description: 'New token pair; the old refresh token is now spent',
+  })
+  @ApiResponse({
+    status: 401,
+    description: 'INVALID_REFRESH_TOKEN (also when a spent token is replayed)',
+  })
+  refresh(
+    @Body({ schema: refreshSchema }) body: RefreshInput,
+  ): Promise<TokenPair> {
+    return this.auth.refresh(body);
   }
 }
