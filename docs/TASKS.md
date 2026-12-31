@@ -32,7 +32,7 @@
 - [x] 4.4 User + Membership models
 - [x] 4.5 First migration
 - [x] 4.6 Seed script
-- [ ] 4.7 Migration scripts
+- [x] 4.7 Migration scripts
 ### P5 Authentication
 - [ ] 5.1 argon2 util
 - [ ] 5.2 Register
