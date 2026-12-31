@@ -31,7 +31,7 @@
 - [x] 4.3 Tenant model
 - [x] 4.4 User + Membership models
 - [x] 4.5 First migration
-- [ ] 4.6 Seed script
+- [x] 4.6 Seed script
 - [ ] 4.7 Migration scripts
 ### P5 Authentication
 - [ ] 5.1 argon2 util
