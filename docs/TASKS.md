@@ -37,7 +37,7 @@
 - [x] 5.1 argon2 util
 - [x] 5.2 Register
 - [x] 5.3 Login + access JWT
-- [ ] 5.4 Refresh token rotation
+- [x] 5.4 Refresh token rotation
 - [ ] 5.5 Logout/revocation
 - [ ] 5.6 JWT guard
 - [ ] 5.7 @CurrentUser
