@@ -57,4 +57,14 @@ export class AuthController {
   ): Promise<TokenPair> {
     return this.auth.refresh(body);
   }
+
+  @Post('logout')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiResponse({
+    status: 204,
+    description: 'Login revoked (also returned for unknown tokens)',
+  })
+  logout(@Body({ schema: refreshSchema }) body: RefreshInput): Promise<void> {
+    return this.auth.logout(body);
+  }
 }

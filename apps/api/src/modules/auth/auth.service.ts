@@ -103,6 +103,11 @@ export class AuthService {
     );
   }
 
+  /** Ends this login: its refresh token and every rotation of it stop working. */
+  logout(input: RefreshInput): Promise<void> {
+    return this.refreshTokens.revokeByToken(input.refreshToken);
+  }
+
   private pickMembership<
     T extends { tenantId: string; tenant: { slug: string } },
   >(memberships: T[], tenantSlug?: string): T {
