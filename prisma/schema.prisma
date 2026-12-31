@@ -28,6 +28,7 @@ model Tenant {
   updatedAt     DateTime       @updatedAt @map("updated_at") @db.Timestamptz(3)
   memberships   Membership[]
   refreshTokens RefreshToken[]
+  notes         Note[]
 
   @@map("tenants")
 }
@@ -82,4 +83,19 @@ model RefreshToken {
   @@index([userId])
   @@index([tenantId])
   @@map("refresh_tokens")
+}
+
+/// SAMPLE tenant-scoped table: proves the tenancy pattern (tenant_id + RLS + tenant client).
+/// Real feature tables (documents, tickets, ...) copy this shape; this one can be dropped later.
+model Note {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  tenantId  String   @map("tenant_id") @db.Uuid
+  title     String
+  body      String
+  createdBy String   @map("created_by") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, id])
+  @@map("notes")
 }
