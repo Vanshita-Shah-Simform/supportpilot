@@ -6,6 +6,7 @@ import { PrismaModule } from './infra/prisma/prisma.module.js';
 import { RbacModule } from './common/rbac/rbac.module.js';
 import { TenancyModule } from './common/tenancy/tenancy.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
+import { NotesModule } from './modules/notes/notes.module.js';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { AuthModule } from './modules/auth/auth.module.js';
     AuthModule,
     TenancyModule,
     RbacModule,
+    NotesModule,
   ],
 })
 export class AppModule {}
