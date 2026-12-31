@@ -12,6 +12,7 @@ export default defineConfig({
       DATABASE_URL:
         'postgresql://supportpilot:supportpilot@localhost:5434/supportpilot',
       REDIS_URL: 'redis://localhost:6380',
+      JWT_SECRET: 'test-only-secret-0123456789abcdef0123456789',
     },
   },
 });

@@ -15,4 +15,17 @@ export const AuthErrors = {
       'This company URL name is already taken',
       HttpStatus.CONFLICT,
     ),
+  invalidCredentials: () =>
+    new AppException(
+      'INVALID_CREDENTIALS',
+      'Invalid email or password',
+      HttpStatus.UNAUTHORIZED,
+    ),
+  tenantRequired: (tenantSlugs: string[]) =>
+    new AppException(
+      'TENANT_REQUIRED',
+      'This account belongs to several tenants; send tenantSlug',
+      HttpStatus.UNPROCESSABLE_ENTITY,
+      tenantSlugs,
+    ),
 };
