@@ -46,7 +46,7 @@
 - [x] 6.1 Tenant from JWT
 - [x] 6.2 TenantContext (AsyncLocalStorage)
 - [x] 6.3 Roles
-- [ ] 6.4 Roles decorator + guard
+- [x] 6.4 Roles decorator + guard
 - [ ] 6.5 tenant_id on sample table
 - [ ] 6.6 RLS on it
 - [ ] 6.7 Prisma tenant extension
