@@ -43,7 +43,7 @@
 - [x] 5.7 @CurrentUser
 - [x] 5.8 Auth unit tests
 ### P6 Multi-tenancy & RBAC
-- [ ] 6.1 Tenant from JWT
+- [x] 6.1 Tenant from JWT
 - [ ] 6.2 TenantContext (AsyncLocalStorage)
 - [ ] 6.3 Roles
 - [ ] 6.4 Roles decorator + guard
