@@ -1,0 +1,11 @@
+// Prisma schema. Tables are snake_case in Postgres, camelCase in TypeScript.
+// Tenant-scoped tables carry tenant_id; RLS policies are added in P5.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../apps/api/src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}

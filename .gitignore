@@ -15,3 +15,5 @@ coverage/
 !.vscode/extensions.json
 .pnpm-store/
 .terraform/
+
+/apps/api/src/generated/prisma
