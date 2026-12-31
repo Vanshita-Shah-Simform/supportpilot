@@ -74,6 +74,15 @@ export class RefreshTokenService {
     });
   }
 
+  /** Logout: ends the login that owns this token. Unknown tokens are ignored (idempotent, no oracle). */
+  async revokeByToken(raw: string): Promise<void> {
+    const row = await this.prisma.refreshToken.findUnique({
+      where: { tokenHash: hashToken(raw) },
+      select: { familyId: true },
+    });
+    if (row) await this.revokeFamily(row.familyId);
+  }
+
   private async reject(familyId: string): Promise<never> {
     this.logger.warn(
       { familyId },
