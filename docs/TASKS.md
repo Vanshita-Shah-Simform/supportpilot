@@ -50,7 +50,7 @@
 - [x] 6.5 tenant_id on sample table
 - [x] 6.6 RLS on it
 - [x] 6.7 Prisma tenant extension
-- [ ] 6.8 Cross-tenant isolation test
+- [x] 6.8 Cross-tenant isolation test
 ### P7 CI quality gates
 - [ ] 7.1 Workflow skeleton + pnpm cache + concurrency cancel
 - [ ] 7.2 Lint job (incl. api type-aware: pnpm --filter api lint-types)
