@@ -3,8 +3,15 @@ import { AppConfigModule } from './config/app-config.module.js';
 import { LoggingModule } from './logging/logging.module.js';
 import { HealthModule } from './health/health.module.js';
 import { PrismaModule } from './infra/prisma/prisma.module.js';
+import { AuthModule } from './modules/auth/auth.module.js';
 
 @Module({
-  imports: [AppConfigModule, LoggingModule, PrismaModule, HealthModule],
+  imports: [
+    AppConfigModule,
+    LoggingModule,
+    PrismaModule,
+    HealthModule,
+    AuthModule,
+  ],
 })
 export class AppModule {}
