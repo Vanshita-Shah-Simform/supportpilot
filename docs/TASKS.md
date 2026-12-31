@@ -44,7 +44,7 @@
 - [x] 5.8 Auth unit tests
 ### P6 Multi-tenancy & RBAC
 - [x] 6.1 Tenant from JWT
-- [ ] 6.2 TenantContext (AsyncLocalStorage)
+- [x] 6.2 TenantContext (AsyncLocalStorage)
 - [ ] 6.3 Roles
 - [ ] 6.4 Roles decorator + guard
 - [ ] 6.5 tenant_id on sample table
