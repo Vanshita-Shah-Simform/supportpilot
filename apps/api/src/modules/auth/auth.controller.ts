@@ -1,5 +1,12 @@
-import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
-import { ApiResponse, ApiTags } from '@nestjs/swagger';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Post,
+} from '@nestjs/common';
+import { ApiBearerAuth, ApiResponse, ApiTags } from '@nestjs/swagger';
 import {
   loginSchema,
   refreshSchema,
@@ -9,15 +16,17 @@ import {
   type RegisterInput,
   type TokenPair,
 } from '@supportpilot/shared';
+import type { AuthUser } from './auth.types.js';
+import { CurrentUser } from './current-user.decorator.js';
 import { Public } from './public.decorator.js';
 import { AuthService, type RegisterResult } from './auth.service.js';
 
 @ApiTags('auth')
-@Public() // credentials are the body here, not a Bearer token
 @Controller('auth')
 export class AuthController {
   constructor(private readonly auth: AuthService) {}
 
+  @Public() // credentials are in the body, not a Bearer token
   @Post('register')
   @HttpCode(HttpStatus.CREATED)
   @ApiResponse({
@@ -32,6 +41,7 @@ export class AuthController {
     return this.auth.register(body);
   }
 
+  @Public() // credentials are in the body, not a Bearer token
   @Post('login')
   @HttpCode(HttpStatus.OK)
   @ApiResponse({ status: 200, description: 'Access JWT + refresh token' })
@@ -44,6 +54,7 @@ export class AuthController {
     return this.auth.login(body);
   }
 
+  @Public() // credentials are in the body, not a Bearer token
   @Post('refresh')
   @HttpCode(HttpStatus.OK)
   @ApiResponse({
@@ -60,6 +71,7 @@ export class AuthController {
     return this.auth.refresh(body);
   }
 
+  @Public() // credentials are in the body, not a Bearer token
   @Post('logout')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiResponse({
@@ -68,5 +80,16 @@ export class AuthController {
   })
   logout(@Body({ schema: refreshSchema }) body: RefreshInput): Promise<void> {
     return this.auth.logout(body);
+  }
+
+  @Get('me')
+  @ApiBearerAuth()
+  @ApiResponse({
+    status: 200,
+    description: 'Who the access token says you are (no DB read)',
+  })
+  @ApiResponse({ status: 401, description: 'UNAUTHORIZED' })
+  me(@CurrentUser() user: AuthUser): AuthUser {
+    return user;
   }
 }
