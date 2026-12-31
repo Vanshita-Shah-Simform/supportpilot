@@ -1,9 +1,16 @@
 import { Injectable } from '@nestjs/common';
-import type { RegisterInput } from '@supportpilot/shared';
+import type {
+  LoginInput,
+  RegisterInput,
+  TokenPair,
+} from '@supportpilot/shared';
 import { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../infra/prisma/prisma.service.js';
 import { AuthErrors } from './auth.errors.js';
-import { hashPassword } from './password.util.js';
+import type { AuthUser } from './auth.types.js';
+import { hashPassword, verifyPassword } from './password.util.js';
+import { RefreshTokenService } from './refresh-token.service.js';
+import { TokenService } from './token.service.js';
 
 export interface RegisterResult {
   tenant: { id: string; slug: string; name: string };
@@ -12,7 +19,14 @@ export interface RegisterResult {
 
 @Injectable()
 export class AuthService {
-  constructor(private readonly prisma: PrismaService) {}
+  /** Hashed once at startup; verified against when the email is unknown so timing doesn't leak it. */
+  private readonly timingDummyHash = hashPassword('timing-equalizer');
+
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly tokens: TokenService,
+    private readonly refreshTokens: RefreshTokenService,
+  ) {}
 
   /** Company sign-up: tenant + first user + OWNER membership, all or nothing. */
   async register(input: RegisterInput): Promise<RegisterResult> {
@@ -44,6 +58,60 @@ export class AuthService {
       }
       throw error;
     }
+  }
+
+  async login(input: LoginInput): Promise<TokenPair> {
+    const user = await this.prisma.user.findUnique({
+      where: { email: input.email },
+      include: {
+        memberships: {
+          include: { tenant: { select: { id: true, slug: true } } },
+        },
+      },
+    });
+    // Always run one argon2 verify, so unknown email and wrong password cost the same.
+    const valid = await verifyPassword(
+      user?.passwordHash ?? (await this.timingDummyHash),
+      input.password,
+    );
+    if (!user || !valid) throw AuthErrors.invalidCredentials();
+
+    const membership = this.pickMembership(user.memberships, input.tenantSlug);
+    return this.issueTokens({
+      userId: user.id,
+      tenantId: membership.tenantId,
+      role: membership.role,
+    });
+  }
+
+  private pickMembership<
+    T extends { tenantId: string; tenant: { slug: string } },
+  >(memberships: T[], tenantSlug?: string): T {
+    if (tenantSlug) {
+      const match = memberships.find((m) => m.tenant.slug === tenantSlug);
+      if (!match) throw AuthErrors.invalidCredentials(); // same answer as a bad password
+      return match;
+    }
+    const [only, ...rest] = memberships;
+    if (!only) throw AuthErrors.invalidCredentials();
+    if (rest.length > 0)
+      throw AuthErrors.tenantRequired(memberships.map((m) => m.tenant.slug));
+    return only;
+  }
+
+  private async issueTokens(
+    user: AuthUser,
+    familyId?: string,
+  ): Promise<TokenPair> {
+    const [accessToken, refreshToken] = await Promise.all([
+      this.tokens.signAccessToken(user),
+      this.refreshTokens.issue(user.userId, user.tenantId, familyId),
+    ]);
+    return {
+      accessToken,
+      refreshToken,
+      expiresIn: this.tokens.accessTtlSeconds,
+    };
   }
 
   /** Friendly pre-check; the unique indexes remain the real guarantee. */
