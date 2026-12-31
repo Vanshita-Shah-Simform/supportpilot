@@ -27,7 +27,7 @@
 - [x] 3.8 pino logger
 ### P4 Database & Prisma
 - [x] 4.1 Prisma + local Postgres
-- [ ] 4.2 PrismaModule/Service
+- [x] 4.2 PrismaModule/Service
 - [ ] 4.3 Tenant model
 - [ ] 4.4 User + Membership models
 - [ ] 4.5 First migration

@@ -9,7 +9,8 @@ export default defineConfig({
     env: {
       NODE_ENV: 'test',
       LOG_LEVEL: 'silent',
-      DATABASE_URL: 'postgresql://test:test@localhost:5434/test',
+      DATABASE_URL:
+        'postgresql://supportpilot:supportpilot@localhost:5434/supportpilot',
       REDIS_URL: 'redis://localhost:6380',
     },
   },
