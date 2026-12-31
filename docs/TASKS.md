@@ -29,7 +29,7 @@
 - [x] 4.1 Prisma + local Postgres
 - [x] 4.2 PrismaModule/Service
 - [x] 4.3 Tenant model
-- [ ] 4.4 User + Membership models
+- [x] 4.4 User + Membership models
 - [ ] 4.5 First migration
 - [ ] 4.6 Seed script
 - [ ] 4.7 Migration scripts
