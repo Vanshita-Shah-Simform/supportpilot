@@ -47,7 +47,7 @@
 - [x] 6.2 TenantContext (AsyncLocalStorage)
 - [x] 6.3 Roles
 - [x] 6.4 Roles decorator + guard
-- [ ] 6.5 tenant_id on sample table
+- [x] 6.5 tenant_id on sample table
 - [ ] 6.6 RLS on it
 - [ ] 6.7 Prisma tenant extension
 - [ ] 6.8 Cross-tenant isolation test
