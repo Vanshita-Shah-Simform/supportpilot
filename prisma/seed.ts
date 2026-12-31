@@ -7,7 +7,9 @@ import { hashPassword } from '../apps/api/src/modules/auth/password.util.js';
 const SEED_PASSWORD = 'password-for-dev-1';
 
 const prisma = new PrismaClient({
-  adapter: new PrismaPg({ connectionString: process.env['DATABASE_URL'] }),
+  adapter: new PrismaPg({
+    connectionString: process.env['DATABASE_ADMIN_URL'],
+  }),
 });
 
 const users = [

@@ -8,7 +8,8 @@ export default defineConfig({
     seed: 'tsx prisma/seed.ts',
   },
   datasource: {
+    // Owner role: migrations create tables and policies. The API itself uses DATABASE_URL.
     // Not env(): `prisma generate` must work without a database (CI, Docker builds).
-    url: process.env['DATABASE_URL'],
+    url: process.env['DATABASE_ADMIN_URL'],
   },
 });
