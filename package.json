@@ -18,7 +18,15 @@
     "dev:up": "docker compose up -d --wait",
     "dev:down": "docker compose down",
     "dev:reset": "docker compose down -v",
-    "dev:check": "docker compose exec -T postgres psql -U supportpilot -d supportpilot -tAc \"CREATE EXTENSION IF NOT EXISTS vector; SELECT 1\" && docker compose exec -T redis redis-cli ping"
+    "dev:check": "docker compose exec -T postgres psql -U supportpilot -d supportpilot -tAc \"CREATE EXTENSION IF NOT EXISTS vector; SELECT 1\" && docker compose exec -T redis redis-cli ping",
+    "postinstall": "prisma generate",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:status": "prisma migrate status",
+    "db:seed": "prisma db seed",
+    "db:studio": "prisma studio",
+    "db:reset": "prisma migrate reset"
   },
   "type": "module",
   "packageManager": "pnpm@12.31.0",
