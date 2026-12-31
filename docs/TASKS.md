@@ -39,7 +39,7 @@
 - [x] 5.3 Login + access JWT
 - [x] 5.4 Refresh token rotation
 - [x] 5.5 Logout/revocation
-- [ ] 5.6 JWT guard
+- [x] 5.6 JWT guard
 - [ ] 5.7 @CurrentUser
 - [ ] 5.8 Auth unit tests
 ### P6 Multi-tenancy & RBAC
