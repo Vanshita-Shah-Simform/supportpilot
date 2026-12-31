@@ -28,7 +28,7 @@
 ### P4 Database & Prisma
 - [x] 4.1 Prisma + local Postgres
 - [x] 4.2 PrismaModule/Service
-- [ ] 4.3 Tenant model
+- [x] 4.3 Tenant model
 - [ ] 4.4 User + Membership models
 - [ ] 4.5 First migration
 - [ ] 4.6 Seed script
